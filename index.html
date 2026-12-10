@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a99acb">
+<title>Mon petit journal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5fb;color:#40374c;font-family:Arial,sans-serif}
+header{background:#e8dff5;padding:25px;text-align:center}
+h1{font-size:26px;margin:0}
+main{max-width:600px;margin:auto;padding:18px 18px 100px}
+section{display:none}
+section.active{display:block}
+.card{background:white;border-radius:20px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #40374c0d}
+button{border:0;border-radius:14px;padding:13px;background:#e8dff5;color:#40374c;font-size:15px;cursor:pointer}
+.primary{background:#79649d;color:white;width:100%;margin-top:15px}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.options button.selected{outline:3px solid #79649d;background:#ddd0ef}
+textarea,input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;font:inherit}
+textarea{min-height:110px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 3px;box-shadow:0 -2px 12px #0001}
+nav button{background:white;font-size:11px;padding:6px}
+nav span{display:block;font-size:23px;margin-bottom:4px}
+small{color:#766b82}
+.pixelgrid{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.pixel{aspect-ratio:1;border-radius:4px;background:#e8e4ed}
+.notice{background:#fff2dc;padding:14px;border-radius:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌷 Mon petit journal</h1>
+<p>Un jour à la fois</p>
+</header>
+<main>
+<section id="home" class="active">
+<h2>Bonjour 🌸</h2>
+<p id="date"></p>
+<div class="notice">Version de démonstration publique. Utilise uniquement des réponses fictives. Rien n'est enregistré.</div>
+<div class="card">
+<h2>Comment s'est passée ta journée ?</h2>
+<p>Un petit moment pour toi.</p>
+<button class="primary" onclick="show('bilan')">Faire mon bilan</button>
+</div>
+<div class="card">
+<h3>📖 Mon journal personnel</h3>
+<p>Un futur espace réservé à tes pensées.</p>
+<button onclick="show('journal')">Ouvrir mon journal</button>
+</div>
+</section>
+<section id="bilan">
+<h2>Mon bilan du jour</h2>
+<p>Tu peux passer une question si tu le souhaites. Dans la future application, les réponses de ce bilan seront visibles par ton parent.</p>
+<div id="questions"></div>
+<div class="card">
+<h3>💬 Autre chose à raconter ?</h3>
+<textarea placeholder="Texte fictif uniquement"></textarea>
+</div>
+<div class="notice">Si tu as envie de te faire du mal ou de mourir, parle dès maintenant à un adulte de confiance. Tu peux appeler le 3114. En cas de danger immédiat : 15 ou 112. Cette application ne déclenche aucune alerte.</div>
+<button class="primary" onclick="alert('Démonstration terminée. Aucune réponse enregistrée.');show('home')">Terminer mon bilan</button>
+</section>
+<section id="calendar">
+<h2>Mon année en pixels</h2>
+<div class="card">
+<select id="indicator">
+<option>Anxiété</option>
+<option>Idées noires</option>
+<option>Scarifications</option>
+<option>Crises de larmes</option>
+<option>Sommeil</option>
+<option>Transit</option>
+<option>Amis</option>
+<option>Maison</option>
+</select>
+<p>Calendrier de démonstration</p>
+<div class="pixelgrid" id="pixels"></div>
+<p><small>Les cases seront colorées selon les futurs bilans.</small></p>
+</div>
+</section>
+<section id="stats">
+<h2>Mes statistiques</h2>
+<div class="card">
+<h3>📈 Mon évolution</h3>
+<p>Évolution de chaque indicateur au fil des jours.</p>
+</div>
+<div class="card">
+<h3>Comparer mes indicateurs</h3>
+<p>Anxiété et sommeil, relations et bien-être...</p>
+<small>Fonctionnalité à développer.</small>
+</div>
+</section>
+<section id="journal">
+<h2>Mon journal personnel 🔒</h2>
+<div class="notice">Démonstration uniquement. Cet espace n'est pas encore protégé. N'écris aucune pensée personnelle réelle.</div>
+<div class="card">
+<textarea placeholder="Exemple de texte fictif..."></textarea>
+<button class="primary" onclick="alert('Aucun texte enregistré')">Terminer</button>
+</div>
+</section>
+<section id="parent">
+<h2>Espace parent</h2>
+<div class="card">
+<h3>Suivi quotidien</h3>
+<p>Les futurs bilans seront consultables ici.</p>
+<p>Historique, graphiques et export PDF.</p>
+<small>Authentification et synchronisation à développer. Le journal personnel devra rester inaccessible au parent.</small>
+</div>
+</section>
+</main>
+<nav>
+<button onclick="show('home')"><span>🏠</span>Accueil</button>
+<button onclick="show('bilan')"><span>🌷</span>Bilan</button>
+<button onclick="show('calendar')"><span>🗓️</span>Pixels</button>
+<button onclick="show('stats')"><span>📊</span>Stats</button>
+<button onclick="show('journal')"><span>📖</span>Journal</button>
+<button onclick="show('parent')"><span>👤</span>Parent</button>
+</nav>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+document.getElementById('date').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const questions=[
+['🌿 Mon anxiété',['😊 Pas anxieuse','🙂 Un peu','😐 Moyennement','😟 Très','😢 Extrêmement']],
+['☁️ Mes idées noires',['Absentes','Quelques pensées','Fréquentes','Très envahissantes']],
+['Ai-je eu envie de me faire du mal ?',['Non','Oui']],
+['Ai-je pensé à mourir ou à me suicider ?',['Non','Oui']],
+['Me suis-je scarifiée ?',['Non','Oui']],
+['💧 Mes crises de larmes',['Aucune','Une','Plusieurs']],
+['Mon transit',['Diarrhée','Selles molles','Selles normales','Selles dures','Crottes de lapin','Crottes de lapin difficiles à évacuer','Pas de selles aujourd’hui']],
+['Ai-je eu mal au ventre ?',['Non','Oui']],
+['Ai-je dû pousser ?',['Non','Oui']],
+['🌙 Qualité de mon sommeil',['😢 Très mauvais','😟 Mauvais','😐 Moyen','🙂 Bon','😊 Excellent']],
+['Temps d’endormissement',['Moins de 15 min','15 à 30 min','30 à 60 min','Plus d’une heure']],
+['Réveils nocturnes',['Aucun','Un','Deux','Trois ou plus']],
+['🫶 Avec mes amis',['Très bien','Bien','Moyen','Mal','Très mal']],
+['🏡 À la maison',['😊 Je me suis sentie bien, entourée.','😕 Je me suis sentie seule par moments.','😢 Je me suis sentie très seule, comme si je n’étais pas importante ou indispensable.','💔 Je me suis sentie très mal à la maison.']]
+];
+const container=document.getElementById('questions');
+questions.forEach(([label,choices])=>{
+const card=document.createElement('div');
+card.className='card';
+const h=document.createElement('h3');
+h.textContent=label;
+card.appendChild(h);
+const options=document.createElement('div');
+options.className='options';
+choices.forEach(choice=>{
+const b=document.createElement('button');
+b.textContent=choice;
+b.setAttribute('aria-pressed','false');
+b.onclick=()=>{
+const wasSelected=b.classList.contains('selected');
+options.querySelectorAll('button').forEach(x=>{
+x.classList.remove('selected');
+x.setAttribute('aria-pressed','false');
+});
+if(!wasSelected){
+b.classList.add('selected');
+b.setAttribute('aria-pressed','true');
+}
+};
+options.appendChild(b);
+});
+card.appendChild(options);
+container.appendChild(card);
+if(label.includes('Qualité de mon sommeil')){
+const sleep=document.createElement('div');
+sleep.className='card';
+sleep.innerHTML='<h3>Durée de mon sommeil (heures)</h3><input type="number" min="0" max="24" step="0.5" placeholder="Nombre d’heures">';
+container.appendChild(sleep);
+}
+});
+for(let i=0;i<365;i++){
+const p=document.createElement('div');
+p.className='pixel';
+document.getElementById('pixels').appendChild(p);
+}
+</script>
+</body>
+</html>
+
+HTML
